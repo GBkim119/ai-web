@@ -29,6 +29,20 @@ export default {
 
 사용자가 적은 글자를 화면에 넣을 때는 `src/lib/html.js`의 `html`을 쓰세요.
 
+## 저장과 로그인
+
+`src/lib/save.js`의 `createSave`를 쓰면 로그인한 사람은 계정(Firebase Firestore)에, 아닌 사람은 기기에 저장됩니다. 최고 기록은 `src/lib/best.js`를 쓰세요. 둘 다 파일 맨 위에서 한 번만 만듭니다.
+
+```js
+const progress = createSave('my-game', { initial: { level: 1 } });
+progress.get();
+progress.set({ level: 2 });
+const stop = progress.watch(() => {});  // 로그인하거나 다른 기기 값이 오면 부릅니다
+```
+
+- `src/account/config.js`: Firebase 설정값. 공개돼도 되는 값입니다. `null`이면 로그인 메뉴가 숨겨집니다.
+- `firestore.rules`: 데이터 접근 규칙. 고치면 Firebase 콘솔의 Firestore > 규칙에도 붙여 넣어야 합니다.
+
 ## 온라인에 올리기
 
 `main`에 올리면 GitHub Actions가 빌드해서 GitHub Pages에 올립니다. 처음 한 번은 저장소의 Settings > Pages > Source를 "GitHub Actions"로 바꿔야 합니다.

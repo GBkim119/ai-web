@@ -3,8 +3,9 @@ import { best } from '../../lib/best.js';
 import { createGame, drop, score, step } from './engine.js';
 import { colorOf, draw } from './draw.js';
 
+const record = best('stack');
+
 export function mountStack(el) {
-  const record = best('stack');
   el.innerHTML = html`
     <div class="stage">
       <canvas tabindex="0" role="img" aria-label="블록 쌓기 게임 화면. 스페이스바로 블록을 놓습니다."></canvas>
@@ -112,8 +113,10 @@ export function mountStack(el) {
   const watcher = new ResizeObserver(resize);
   watcher.observe(stage);
   showRecord();
+  const unwatch = record.watch(showRecord);
 
   return () => {
+    unwatch();
     cancelAnimationFrame(frame);
     clearTimeout(timer);
     watcher.disconnect();

@@ -2,6 +2,7 @@ import './styles.css';
 import { findModule } from './registry.js';
 import { home } from './views/home.js';
 import { detail } from './views/detail.js';
+import { games } from './views/games.js';
 import { about } from './views/about.js';
 import { missing } from './views/missing.js';
 
@@ -10,7 +11,7 @@ let cleanup;
 let homeScroll = 0;
 let current = '';
 
-// 주소: #home, #about, #m-<모듈 파일 이름>
+// 주소: #home, #games, #about, #m-<모듈 파일 이름>
 function route() {
   const name = decodeURIComponent(location.hash.slice(1)) || 'home';
   if (name === 'main') return main.focus();
@@ -20,12 +21,13 @@ function route() {
   main.replaceChildren();
 
   const found = name.startsWith('m-') ? findModule(name.slice(2)) : null;
-  const view = found ? detail(found) : { home, about }[name] ?? missing;
+  const view = found ? detail(found) : { home, games, about }[name] ?? missing;
   cleanup = view.render(main);
   document.title = view.title ? `${view.title} | ai제작` : 'ai제작';
 
+  const tab = found ? (found.type === 'game' ? 'games' : 'home') : name;
   for (const link of document.querySelectorAll('[data-nav]')) {
-    const on = link.dataset.nav === (found ? 'home' : name);
+    const on = link.dataset.nav === tab;
     on ? link.setAttribute('aria-current', 'page') : link.removeAttribute('aria-current');
   }
 

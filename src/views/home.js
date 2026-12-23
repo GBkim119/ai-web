@@ -21,7 +21,7 @@ export const home = {
   render(el) {
     el.innerHTML = html`
       <div class="intro">
-        <h1>AI 도구와 글을 한&nbsp;판에 모았습니다</h1>
+        <h1>AI 도구와 게임을 한&nbsp;판에 모았습니다</h1>
         <div class="filters" role="group" aria-label="모듈 종류">
           ${['all', ...used].map((t) => html`<button type="button" data-type="${t}">${TYPES[t] ?? '전체'}</button>`)}
         </div>

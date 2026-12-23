@@ -1,6 +1,6 @@
 # ai제작
 
-AI 도구, 프롬프트, 그림, 글을 블록으로 올리는 사이트입니다.
+AI 도구, 게임, 프롬프트, 그림, 글을 블록으로 올리는 사이트입니다.
 
     npm install
     npm run dev      # 개발
@@ -12,10 +12,10 @@ AI 도구, 프롬프트, 그림, 글을 블록으로 올리는 사이트입니�
 
 ```js
 export default {
-  type: 'tool',            // tool, prompt, gallery, post
+  type: 'tool',            // game, tool, prompt, gallery, post
   title: '제목',
   summary: '한 줄 설명',
-  color: 'blue',           // blue, black, lilac, orange
+  color: 'blue',           // blue, black, lilac, orange, yellow
   date: '2026-12-23',      // 새것이 앞에 옵니다
   wide: false,             // 넓은 블록
   pinned: false,           // 맨 앞에 고정
@@ -24,6 +24,8 @@ export default {
   render(el) { el.innerHTML = '<p>내용</p>'; },  // 함수를 돌려주면 화면을 떠날 때 부릅니다
 };
 ```
+
+게임은 `src/games/<이름>/`에 만들고 모듈 파일의 `render`에 연결합니다 (`src/modules/stack.js` 참고).
 
 사용자가 적은 글자를 화면에 넣을 때는 `src/lib/html.js`의 `html`을 쓰세요.
 

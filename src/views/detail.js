@@ -5,18 +5,19 @@ import { block } from './block.js';
 export const detail = (m) => ({
   title: m.title,
   render(el) {
+    const isGame = m.type === 'game';
     const others = modules.filter((o) => o.id !== m.id).slice(0, 3);
     el.innerHTML = html`
-      <a class="back" href="#home">← 모듈 전체</a>
+      <a class="back" href="${isGame ? '#games' : '#home'}">${isGame ? '← 게임 전체' : '← 모듈 전체'}</a>
       <article>
-        <div class="hero ${m.color}">
+        ${isGame ? html`<h1 class="game-title">${m.title}</h1>` : html`<div class="hero ${m.color}">
           <div class="words">
             <p class="kind">${TYPES[m.type]}${m.sample && html`<span class="sample">예시</span>`}</p>
             <h1>${m.title}</h1>
             <p>${m.summary}</p>
           </div>
           ${m.art && raw(m.art)}
-        </div>
+        </div>`}
         <div class="body"></div>
       </article>
       ${others.length > 0 && html`<h2 class="more">다른 모듈</h2><div class="board small">${others.map((o) => block({ ...o, art: '', wide: false }))}</div>`}`;

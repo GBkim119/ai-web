@@ -1,6 +1,6 @@
 // src/modules 안의 파일을 모두 읽어 목록으로 만듭니다. 새 모듈을 등록하는 코드는 따로 없습니다.
-export const TYPES = { tool: '도구', prompt: '프롬프트', gallery: '갤러리', post: '글' };
-export const COLORS = ['blue', 'black', 'lilac', 'orange'];
+export const TYPES = { game: '게임', tool: '도구', prompt: '프롬프트', gallery: '갤러리', post: '글' };
+export const COLORS = ['blue', 'black', 'lilac', 'orange', 'yellow'];
 
 const files = import.meta.glob('./modules/*.js', { eager: true, import: 'default' });
 

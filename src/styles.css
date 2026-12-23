@@ -69,6 +69,18 @@ pre { padding: 20px; border-radius: 10px; background: #efefef; font: inherit; wh
 .panel[hidden] { display: none; }
 .panel .result { font-size: 20px; font-weight: 700; line-height: 1.35; }
 .panel .button { margin-top: 12px; }
+.tall { height: min(720px, 80svh); }
+.pause { position: absolute; top: 16px; right: 8px; width: 48px; height: 48px; padding: 12px; border: 0; background: none; }
+.pause[hidden] { display: none; }
+.pause svg { display: block; }
+.picks { display: grid; gap: 8px; margin-top: 14px; }
+.picks button { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; text-align: left; font-size: 15px; line-height: 1.45; }
+.picks svg { flex: none; width: 40px; }
+.picks b { font-size: 17px; }
+.picks small { font-size: 13px; font-weight: 700; color: var(--blue); }
+.owned { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 16px; margin: 12px 0 0; padding: 0; list-style: none; font-size: 14px; font-weight: 700; }
+.owned li { display: flex; align-items: center; gap: 6px; }
+.owned svg { width: 24px; }
 .more { padding-bottom: 16px; font-size: 24px; }
 
 @media (max-width: 480px) { .block { min-height: 240px; padding: 24px; } .flush { margin: 0 -24px -24px; } .small .block { min-height: 0; } }

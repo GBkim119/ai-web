@@ -34,7 +34,7 @@ export default {
 - 코드는 `src/bible/`, 주소는 `#bible`, `#bible-<책>-<장>`(예: `#bible-jhn-3`)입니다.
 - 개역한글 본문은 `public/bible/krv/<책>.json`입니다. `[장][절]` 배열이고, 빈 글자는 앞 절에 합쳐진 절입니다. 출처는 성경전서 개역한글판(대한성서공회), 디지털 본문은 [crizin/bible-db](https://github.com/crizin/bible-db)입니다. 본문은 고치지 마세요.
 - 메시지 성경은 저작권이 있어 이 저장소에 넣지 않습니다. 사용자가 고른 파일(책 이름으로 된 docx 여러 개, 또는 json)을 그 기기의 IndexedDB에만 저장합니다. docx는 `src/bible/docx.js`가 읽습니다. json 모양은 `{ format: 'ai-web-bible', version: 1, books: { gen: [[["h", "소제목"], ["1-2", "본문"]]] } }`입니다.
-- 메시지를 암호로 여는 방식: `#bible-lock`에서 암호를 정하면 잠금 코드가 나옵니다(암호는 들어 있지 않음). `node scripts/lock-message.mjs <잠금 코드> <메시지-성경.json 경로>`가 잠긴 본문 `public/bible/message.bin`과 `src/bible/lock.json`을 만듭니다. `lock.json`이 `null`이면 파일 고르기가 나옵니다. 잠그지 않은 본문과 암호는 커밋하지 마세요.
+- 메시지를 암호로 여는 방식: `#bible-lock`에서 암호를 정하면 잠금 코드가 나옵니다(암호는 들어 있지 않음). `node scripts/lock-message.mjs <잠금 코드> <메시지-성경.json 경로>`가 잠긴 본문 `public/bible/message.bin`과 `src/bible/lock.json`을 만듭니다. 한 번 열면 기기 시간으로 그날 자정까지 열려 있습니다. `lock.json`이 `null`이면 파일 고르기가 나옵니다. 잠그지 않은 본문과 암호는 커밋하지 마세요.
 
 ## 온라인에 올리기
 

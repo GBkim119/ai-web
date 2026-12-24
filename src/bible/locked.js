@@ -5,19 +5,36 @@ import { decrypt, unlock } from './vault.js';
 
 export const hasLock = lock !== null;
 
-// 본문 열쇠는 창을 닫으면 사라지는 곳에만 둡니다. 암호는 저장하지 않습니다.
+// 암호는 저장하지 않고, 본문 열쇠만 연 날짜와 함께 이 기기에 둡니다. 날짜가 바뀌면 지우고 다시 암호를 받습니다.
 const KEY = 'ai-web:bible:key';
-let key = null;
+const today = () => new Date().toDateString();
+let opened = null; // { key, day }
+let canSave = true;
 let books;
-try { key = sessionStorage.getItem(KEY); } catch { /* 저장이 막힌 브라우저 */ }
 
 export function closeLocked() {
-  key = null;
+  opened = null;
   books = undefined;
-  try { sessionStorage.removeItem(KEY); } catch { /* 저장한 것이 없습니다 */ }
+  try { localStorage.removeItem(KEY); } catch { /* 저장한 것이 없습니다 */ }
 }
 
-async function open() {
+// 오늘 연 열쇠. 없거나 날짜가 지났으면 null
+function currentKey() {
+  // 다른 창에서 열거나 잠근 것도 따르도록 매번 저장된 값을 봅니다.
+  if (canSave) try { opened = JSON.parse(localStorage.getItem(KEY)); } catch { /* 저장이 막힌 브라우저 */ }
+  if (opened?.day === today()) return opened.key;
+  closeLocked();
+  return null;
+}
+
+// 화면을 켜 둔 채 날짜가 바뀌었으면, 돌아왔을 때 알려 줍니다.
+export function onExpire(callback) {
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible' && opened && !currentKey()) callback();
+  });
+}
+
+async function open(key) {
   const response = await fetch(`${import.meta.env.BASE_URL}bible/message.bin`);
   if (!response.ok) throw new Error(`메시지 본문: ${response.status}`);
   const data = await response.arrayBuffer();
@@ -29,9 +46,10 @@ async function open() {
 
 // 잠겨 있으면 null
 export async function loadLocked() {
+  const key = currentKey();
   if (!key) return null;
   if (!books) {
-    const loading = open();
+    const loading = open(key);
     books = loading;
     loading.catch(() => { if (books === loading) books = undefined; });
   }
@@ -41,8 +59,8 @@ export async function loadLocked() {
 export async function openLocked(password) {
   const found = await unlock(lock, password);
   if (!found) return false;
-  key = found;
+  opened = { key: found, day: today() };
   books = undefined;
-  try { sessionStorage.setItem(KEY, key); } catch { /* 이번 화면에서만 열려 있습니다 */ }
+  try { localStorage.setItem(KEY, JSON.stringify(opened)); } catch { canSave = false; /* 이번 화면에서만 열려 있습니다 */ }
   return true;
 }

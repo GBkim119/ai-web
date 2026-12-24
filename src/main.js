@@ -4,6 +4,8 @@ import { home } from './views/home.js';
 import { detail } from './views/detail.js';
 import { games } from './views/games.js';
 import { bible } from './views/bible.js';
+import { onExpire } from './bible/locked.js';
+import { settings } from './bible/store.js';
 import { about } from './views/about.js';
 import { missing } from './views/missing.js';
 
@@ -45,4 +47,5 @@ addEventListener('scroll', () => { if (current === 'home' && isHome()) lastScrol
 const isHome = () => ['', '#home'].includes(location.hash);
 
 addEventListener('hashchange', route);
+onExpire(() => { if (current.startsWith('bible') && settings.version === 'mine') route(); });
 route();

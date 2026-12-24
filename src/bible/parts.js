@@ -21,6 +21,7 @@ const importBox = (title = '메시지는 내 파일로 읽습니다') => html`
 const unlockBox = () => html`
   <form class="import" data-unlock>
     <h2>암호를 넣으면 메시지가 열립니다</h2>
+    <p>한 번 열면 오늘은 다시 묻지 않습니다.</p>
     <input type="text" class="skip" name="username" autocomplete="username" value="메시지 성경" tabindex="-1" aria-hidden="true" readonly>
     <input type="password" name="password" autocomplete="current-password" aria-label="메시지 암호" required>
     <button class="button">열기</button>

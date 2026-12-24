@@ -10,19 +10,22 @@ main:focus { outline: 0; }
 .skip { position: absolute; left: -999px; }
 .skip:focus { left: 16px; top: 8px; z-index: 1; padding: 8px 16px; background: #fff; }
 
-.top, main, footer { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
+.top, .lead, main, footer { max-width: 1440px; margin-inline: auto; padding-inline: var(--gutter); }
 .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 16px; }
 .top a { line-height: 44px; text-decoration: none; }
 .logo { font-size: 24px; font-weight: 900; }
-nav { display: flex; gap: 24px; font-weight: 500; }
-nav [aria-current] { font-weight: 700; box-shadow: inset 0 -3px var(--blue); }
+.account { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.account .sample { line-height: 24px; }
+.account[aria-current] { box-shadow: inset 0 -3px var(--blue); }
+nav { display: flex; gap: 8px; }
+nav a { display: grid; place-items: center; min-height: 48px; padding: 0 18px; border: 2px solid var(--ink); border-radius: 6px; font-weight: 700; white-space: nowrap; text-decoration: none; }
+nav [aria-current] { background: var(--ink); color: #fff; }
 footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px; padding-block: 32px 40px; font-size: 14px; color: #555; }
 
 .intro { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px; padding-block: clamp(24px, 3vw, 36px) 24px; }
+.intro [hidden] { display: none; }
+.lead:has([hidden]) { padding-bottom: 0; }
 .intro h1 { flex: 1 1 320px; max-width: 13em; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.12; }
-.filters { display: flex; flex-wrap: wrap; gap: 8px; }
-.filters button { min-height: 44px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font-weight: 700; }
-.filters [aria-pressed=true] { background: var(--ink); color: #fff; }
 
 .board { display: flex; flex-wrap: wrap; gap: 12px; }
 .block { flex: 1 1 300px; min-height: 320px; padding: 28px; border-radius: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; overflow: hidden; text-decoration: none; }
@@ -127,7 +130,7 @@ mark { background: #ffd21f; color: inherit; }
 .turn small { display: block; font-weight: 400; }
 .marktools { position: fixed; inset: auto 0 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: var(--ink); color: #fff; }
 .marktools button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; }
-@media (max-width: 400px) { nav { gap: 14px; } .logo { font-size: 20px; } }
+@media (max-width: 480px) { nav { flex: 1 0 100%; } nav a { flex: 1 1 auto; padding: 0 6px; } }
 .import input[type=password], .lockform input[type=password], .lockform input[type=text]:not(.skip) { display: block; width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font: 16px system-ui, sans-serif; color: inherit; }
 .button:disabled { opacity: .5; }
 .lockform, .lockcode { display: grid; gap: 16px; max-width: 32rem; }

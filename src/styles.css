@@ -137,3 +137,16 @@ mark { background: #ffd21f; color: inherit; }
 .lockform .show { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; }
 .show input { width: 20px; height: 20px; }
 .lockcode textarea { width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: inherit; font: 14px/1.5 monospace; word-break: break-all; }
+
+.chat { max-width: 44rem; margin-inline: auto; }
+.chat h1 { padding-block: 24px 16px; font-size: clamp(32px, 4.4vw, 52px); }
+.chat [hidden] { display: none; }
+.chat progress { display: block; width: 100%; height: 12px; margin-top: 14px; accent-color: var(--blue); }
+.turnpair { display: grid; gap: 10px; margin-bottom: 24px; }
+.ask { justify-self: end; max-width: 85%; padding: 10px 16px; border-radius: 10px; background: var(--blue); color: #fff; white-space: pre-wrap; }
+.answer { scroll-margin-bottom: 96px; padding: 14px 18px; border-radius: 10px; background: #efefef; white-space: pre-wrap; }
+.answer small { display: block; color: #555; }
+.askform { position: sticky; bottom: 0; display: flex; align-items: flex-end; gap: 8px; margin-top: 16px; padding-block: 12px; background: #fff; }
+.askform textarea { flex: 1; min-height: 48px; max-height: 160px; padding: 10px 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: inherit; font: inherit; resize: none; field-sizing: content; }
+.askform .button { flex: none; }
+.chat .credit button { margin-right: 16px; }

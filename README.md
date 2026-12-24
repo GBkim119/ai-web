@@ -36,6 +36,12 @@ export default {
 - 메시지 성경은 저작권이 있어 이 저장소에 넣지 않습니다. 사용자가 고른 파일(책 이름으로 된 docx 여러 개, 또는 json)을 그 기기의 IndexedDB에만 저장합니다. docx는 `src/bible/docx.js`가 읽습니다. json 모양은 `{ format: 'ai-web-bible', version: 1, books: { gen: [[["h", "소제목"], ["1-2", "본문"]]] } }`입니다.
 - 메시지를 암호로 여는 방식: `#bible-lock`에서 암호를 정하면 잠금 코드가 나옵니다(암호는 들어 있지 않음). `node scripts/lock-message.mjs <잠금 코드> <메시지-성경.json 경로>`가 잠긴 본문 `public/bible/message.bin`과 `src/bible/lock.json`을 만듭니다. 한 번 열면 기기 시간으로 그날 자정까지 열려 있습니다. `lock.json`이 `null`이면 파일 고르기가 나옵니다. 잠그지 않은 본문과 암호는 커밋하지 마세요.
 
+## AI 대화
+
+- 주소는 `#chat`, 화면은 `src/views/chat.js`, 모델을 다루는 코드는 `src/chat/`입니다. 서버 없이 방문자의 브라우저에서 [wllama](https://github.com/ngxson/wllama)로 돌립니다. 받은 모델은 그 기기에 저장됩니다.
+- 모델은 [LFM2.5-350M](https://huggingface.co/LiquidAI/LFM2.5-350M-GGUF) Q4_K_M(229MB)입니다. GitHub는 100MB가 넘는 파일을 받지 않아 `public/ai/`에 GGUF 조각 5개로 나눠 넣었습니다. 내용은 바꾸지 않았고, 사용 조건(LFM Open License)은 `public/ai/LICENSE.txt`입니다. 이 파일은 함께 두세요.
+- 모델을 바꾸려면 `llama-gguf-split --split --split-max-size 48M`으로 나눠 `public/ai/`에 넣고 `src/chat/model.js`를 고칩니다. iPhone Safari는 500MB 정도까지만 쓸 수 있습니다. 모델 파일은 지워도 저장소 기록에 남으니 자주 바꾸지 마세요.
+
 ## 온라인에 올리기
 
 `main`에 올리면 GitHub Actions가 빌드해서 GitHub Pages에 올립니다. 처음 한 번은 저장소의 Settings > Pages > Source를 "GitHub Actions"로 바꿔야 합니다.

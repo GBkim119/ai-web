@@ -9,11 +9,11 @@ export const versionButtons = () => html`
     ${Object.entries(VERSIONS).map(([id, name]) => html`<button type="button" data-version="${id}" aria-pressed="${settings.version === id}">${name}</button>`)}
   </div>`;
 
-export const importBox = () => html`
+export const importBox = (title = '메시지는 내 파일로 읽습니다') => html`
   <div class="import">
-    <h2>메시지는 내 파일로 읽습니다</h2>
-    <p>고른 파일은 이 기기 안에만 저장되고 인터넷에 올라가지 않습니다.</p>
-    <label class="button">내 파일 고르기<input type="file" data-import accept=".json,application/json"></label>
+    <h2>${title}</h2>
+    <p>워드 파일(창세기.docx처럼 책 이름으로 된 파일)이나 메시지-성경.json을 고르세요. 여러 개를 한 번에 골라도 됩니다. 고른 파일은 이 기기 안에만 저장되고 인터넷에 올라가지 않습니다.</p>
+    <label class="button">내 파일 고르기<input type="file" data-import multiple></label>
     <p data-import-status role="status"></p>
   </div>`;
 
@@ -32,17 +32,22 @@ export function connect(el, redraw) {
   });
   el.addEventListener('change', async (event) => {
     if (!event.target.matches('[data-import]')) return;
-    const [file] = event.target.files;
-    if (!file) return;
+    const files = [...event.target.files];
+    if (!files.length) return;
     const status = el.querySelector('[data-import-status]');
     status.textContent = '파일을 읽는 중입니다.';
-    const result = await importMine(file).catch(() => 'wrong');
-    if (result === 'wrong') {
-      status.textContent = '이 파일은 읽을 수 없습니다. ‘메시지-성경.json’ 파일인지 확인해 주세요.';
+    const { added, failed, saved } = await importMine(files);
+    const notes = [];
+    if (added) notes.push(`${added}권을 넣었습니다.`);
+    if (failed.length) notes.push(`읽지 못한 파일: ${failed.join(', ')}. 파일 이름이 책 이름과 같은지 확인해 주세요.`);
+    if (added && !saved) notes.push('이 브라우저에는 저장할 수 없어서, 창을 닫으면 파일을 다시 골라야 합니다.');
+    if (!added) {
+      status.textContent = notes.join(' ');
       event.target.value = '';
       return;
     }
     await redraw();
-    if (result === 'temporary') el.querySelector('[data-notice]').textContent = '이 브라우저에는 저장할 수 없어서, 창을 닫으면 파일을 다시 골라야 합니다.';
+    const notice = el.querySelector('[data-notice]');
+    if (notice) notice.textContent = notes.join(' ');
   });
 }

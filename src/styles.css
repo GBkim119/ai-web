@@ -106,7 +106,8 @@ pre { padding: 20px; border-radius: 10px; background: #efefef; font: inherit; wh
 .hit b, .hit span { display: block; }
 mark { background: #ffd21f; color: inherit; }
 .import { margin-top: 12px; padding: 22px 24px; border-radius: 10px; background: #cdbdff; }
-.import h2 { margin: 0 0 6px; font-size: 22px; }
+.import, .scripture .import { font-size: 16px; line-height: 1.6; }
+.import h2, .scripture .import h2 { margin: 0 0 6px; padding: 0; font-size: 22px; }
 .import .button { display: inline-block; position: relative; margin-top: 14px; line-height: 48px; cursor: pointer; }
 .import input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .import .button:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }

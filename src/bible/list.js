@@ -1,7 +1,7 @@
 import { html, raw } from '../lib/html.js';
 import { BOOKS, GROUPS, findBook, link } from './books.js';
 import { settings } from './store.js';
-import { loadMine, removeMine } from './mine.js';
+import { countMine, loadMine, removeMine } from './mine.js';
 import { findPlace, search } from './search.js';
 import { connect, credit, importBox, versionButtons } from './parts.js';
 
@@ -58,13 +58,14 @@ export const list = {
 
     async function draw() {
       const mine = await loadMine();
+      const count = countMine(mine);
       const start = last ? { book: last, chapter: settings.last.chapter } : { book: BOOKS[0], chapter: 1 };
       el.innerHTML = html`<div class="bible">
         <h1>성경</h1>
         <a class="resume" href="${link(start.book, start.chapter)}"><span>${last ? '이어 읽기' : '처음부터 읽기'}<strong>${start.book.title} ${start.chapter}장</strong></span>${icon}</a>
         ${versionButtons()}
         <p data-notice role="status"></p>
-        ${settings.version === 'mine' && !mine && importBox()}
+        ${settings.version === 'mine' && count < BOOKS.length && importBox(count ? `메시지 ${count}권이 들어 있습니다` : undefined)}
         <input type="search" value="${query}" placeholder="낱말이나 주소, 예: 사랑, 요 3:16" aria-label="성경 검색" enterkeyhint="search">
         <div data-hits></div>
         <div data-books>${books()}</div>

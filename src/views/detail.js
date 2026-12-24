@@ -8,7 +8,7 @@ export const detail = (m) => ({
     const isGame = m.type === 'game';
     const others = modules.filter((o) => o.id !== m.id).slice(0, 3);
     el.innerHTML = html`
-      <a class="back" href="${isGame ? '#games' : '#home'}">${isGame ? '← 게임 전체' : '← 모듈 전체'}</a>
+      <a class="back" href="${isGame ? '#games' : '#modules'}">${isGame ? '← 게임 전체' : '← 모듈 전체'}</a>
       <article>
         ${isGame ? html`<h1 class="game-title">${m.title}</h1>` : html`<div class="hero ${m.color}">
           <div class="words">

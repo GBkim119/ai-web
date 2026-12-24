@@ -1,9 +1,11 @@
 import { html, raw } from '../lib/html.js';
 import { BOOKS, GROUPS, findBook, link } from './books.js';
 import { settings } from './store.js';
-import { countMine, loadMine, removeMine } from './mine.js';
+import { closeLocked, hasLock } from './locked.js';
+import { countMine, removeMine } from './mine.js';
+import { loadMessage } from './text.js';
 import { findPlace, search } from './search.js';
-import { connect, credit, importBox, versionButtons } from './parts.js';
+import { connect, credit, messageBox, versionButtons } from './parts.js';
 
 const icon = raw('<svg viewBox="0 0 72 56" aria-hidden="true"><path fill="#111" d="M0 6q20-8 36 4 16-12 36-4v44q-20-8-36 4Q20 42 0 50z"/><path fill="#fff" d="M5 10q16-5 28 4v32q-13-8-28-3zM67 10q-16-5-28 4v32q13-8 28-3z"/></svg>');
 
@@ -39,8 +41,8 @@ export const list = {
       if (!word) { box.innerHTML = ''; return; }
       const place = findPlace(word);
       const go = place && html`<a class="hit" href="${place.href}"><b>${place.title} 열기</b></a>`;
-      if (settings.version === 'mine' && !(await loadMine())) {
-        if (mine === turn) box.innerHTML = html`${go}<p>메시지 파일을 고르면 메시지에서도 찾을 수 있습니다.</p>`;
+      if (settings.version === 'mine' && !(await loadMessage())) {
+        if (mine === turn) box.innerHTML = html`${go}<p>메시지를 열면 메시지에서도 찾을 수 있습니다.</p>`;
         return;
       }
       box.innerHTML = html`${go}<p role="status">찾는 중입니다.</p>`;
@@ -57,7 +59,7 @@ export const list = {
     }
 
     async function draw() {
-      const mine = await loadMine();
+      const mine = settings.version === 'mine' ? await loadMessage().catch(() => null) : null;
       const count = countMine(mine);
       const start = last ? { book: last, chapter: settings.last.chapter } : { book: BOOKS[0], chapter: 1 };
       el.innerHTML = html`<div class="bible">
@@ -65,12 +67,12 @@ export const list = {
         <a class="resume" href="${link(start.book, start.chapter)}"><span>${last ? '이어 읽기' : '처음부터 읽기'}<strong>${start.book.title} ${start.chapter}장</strong></span>${icon}</a>
         ${versionButtons()}
         <p data-notice role="status"></p>
-        ${settings.version === 'mine' && count < BOOKS.length && importBox(count ? `메시지 ${count}권이 들어 있습니다` : undefined)}
+        ${settings.version === 'mine' && count < BOOKS.length && messageBox(count ? `메시지 ${count}권이 들어 있습니다` : undefined)}
         <input type="search" value="${query}" placeholder="낱말이나 주소, 예: 사랑, 요 3:16" aria-label="성경 검색" enterkeyhint="search">
         <div data-hits></div>
         <div data-books>${books()}</div>
         ${credit()}
-        ${settings.version === 'mine' && mine && html`<p class="credit"><button type="button" data-remove>이 기기에서 메시지 파일 지우기</button></p>`}
+        ${settings.version === 'mine' && mine && html`<p class="credit"><button type="button" data-remove>${hasLock ? '메시지 잠그기' : '이 기기에서 메시지 파일 지우기'}</button></p>`}
       </div>`;
       if (query) await drawHits();
     }
@@ -90,7 +92,8 @@ export const list = {
         drawBooks();
         el.querySelector(`[data-book="${book}"]`).focus({ preventScroll: true });
       } else if ('remove' in button.dataset) {
-        await removeMine();
+        if (hasLock) closeLocked();
+        else await removeMine();
         draw();
       }
     };

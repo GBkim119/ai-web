@@ -1,7 +1,10 @@
 // 번역본마다 다른 자료를 같은 모양으로 바꿉니다: { label, first, text } 또는 { heading }
+import { hasLock, loadLocked } from './locked.js';
 import { loadMine } from './mine.js';
 
 export const VERSIONS = { krv: '개역한글', mine: '메시지' };
+
+export const loadMessage = hasLock ? loadLocked : loadMine;
 
 const books = new Map();
 
@@ -35,9 +38,9 @@ function mineItems(chapter) {
   });
 }
 
-// 본문이 아직 없으면(메시지 파일을 고르지 않은 책) null
+// 본문이 아직 없으면(메시지가 잠겨 있거나 파일을 고르지 않은 책) null
 export async function loadBook(version, book) {
   if (version === 'krv') return (await krv(book.id)).map(krvItems);
-  const mine = await loadMine();
+  const mine = await loadMessage();
   return mine?.books[book.id]?.map(mineItems) ?? null;
 }

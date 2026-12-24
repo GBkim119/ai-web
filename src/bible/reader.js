@@ -2,7 +2,7 @@ import { html } from '../lib/html.js';
 import { link, step } from './books.js';
 import { loadBook, VERSIONS } from './text.js';
 import { marksOf, save, saveMarks, settings } from './store.js';
-import { connect, credit, importBox, versionButtons } from './parts.js';
+import { connect, credit, messageBox, versionButtons } from './parts.js';
 
 const turnLink = (to, text) => (to ? html`<a class="button" href="${link(to.book, to.chapter)}">${text}<small>${to.book.title} ${to.chapter}장</small></a>` : html`<span></span>`);
 
@@ -29,7 +29,7 @@ export const reader = (book, chapter, verse) => ({
         items = chapters?.[chapter - 1] ?? [];
         marks = marksOf(version, book, chapter);
         ready = !!chapters;
-        body = chapters ? items.map(line) : importBox(`${book.title} 메시지 파일을 골라 주세요`);
+        body = chapters ? items.map(line) : messageBox(`${book.title} 메시지 파일을 골라 주세요`);
       } catch (error) {
         if (left) return;
         console.error('성경 본문:', error);

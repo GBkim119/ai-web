@@ -128,7 +128,7 @@ mark { background: #ffd21f; color: inherit; }
 .marktools { position: fixed; inset: auto 0 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: var(--ink); color: #fff; }
 .marktools button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; }
 @media (max-width: 400px) { nav { gap: 14px; } .logo { font-size: 20px; } }
-.import input[type=password], .lockform input[type=password], .lockform input[type=text]:not(.skip) { display: block; width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font: inherit; font-size: 16px; color: inherit; }
+.import input[type=password], .lockform input[type=password], .lockform input[type=text]:not(.skip) { display: block; width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font: 16px system-ui, sans-serif; color: inherit; }
 .button:disabled { opacity: .5; }
 .lockform, .lockcode { display: grid; gap: 16px; max-width: 32rem; }
 .lockcode { margin-top: 32px; padding: 22px 24px; border-radius: 10px; background: #cdbdff; }

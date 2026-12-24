@@ -109,7 +109,7 @@ mark { background: #ffd21f; color: inherit; }
 .import, .scripture .import { font-size: 16px; line-height: 1.6; }
 .import h2, .scripture .import h2 { margin: 0 0 6px; padding: 0; font-size: 22px; }
 .import .button { display: inline-block; position: relative; margin-top: 14px; line-height: 48px; cursor: pointer; }
-.import input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.import input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 .import .button:focus-within { outline: 3px solid var(--ink); outline-offset: 3px; }
 .credit { margin-top: 28px; font-size: 14px; color: #555; }
 .credit button { min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; }
@@ -128,3 +128,12 @@ mark { background: #ffd21f; color: inherit; }
 .marktools { position: fixed; inset: auto 0 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: var(--ink); color: #fff; }
 .marktools button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; }
 @media (max-width: 400px) { nav { gap: 14px; } .logo { font-size: 20px; } }
+.import input[type=password], .lockform input[type=password], .lockform input[type=text]:not(.skip) { display: block; width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font: inherit; font-size: 16px; color: inherit; }
+.button:disabled { opacity: .5; }
+.lockform, .lockcode { display: grid; gap: 16px; max-width: 32rem; }
+.lockcode { margin-top: 32px; padding: 22px 24px; border-radius: 10px; background: #cdbdff; }
+.lockcode h2 { margin: 0; font-size: 22px; }
+.lockform label { font-weight: 700; }
+.lockform .show { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 400; }
+.show input { width: 20px; height: 20px; }
+.lockcode textarea { width: 100%; padding: 12px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; color: inherit; font: 14px/1.5 monospace; word-break: break-all; }

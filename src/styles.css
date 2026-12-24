@@ -130,7 +130,7 @@ mark { background: #ffd21f; color: inherit; }
 .turn small { display: block; font-weight: 400; }
 .marktools { position: fixed; inset: auto 0 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 12px; background: var(--ink); color: #fff; }
 .marktools button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); font-weight: 700; }
-@media (max-width: 480px) { nav { flex: 1 0 100%; } nav a { flex: 1 1 auto; padding: 0 6px; } }
+@media (max-width: 480px) { nav { flex: 1 0 100%; gap: 6px; } nav a { flex: 1 1 auto; padding: 0 2px; } }
 .import input[type=password], .lockform input[type=password], .lockform input[type=text]:not(.skip) { display: block; width: 100%; min-height: 48px; padding: 0 14px; border: 2px solid var(--ink); border-radius: 6px; background: #fff; font: 16px system-ui, sans-serif; color: inherit; }
 .button:disabled { opacity: .5; }
 .lockform, .lockcode { display: grid; gap: 16px; max-width: 32rem; }

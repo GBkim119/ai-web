@@ -7,7 +7,7 @@ export const missing = {
       <article class="page">
         <h1>찾는 화면이 없습니다</h1>
         <p>주소가 바뀌었거나 지워진 모듈입니다.</p>
-        <p><a href="#home">모듈 전체 보기</a></p>
+        <p><a href="#home">전체 보기</a></p>
       </article>`;
   },
 };

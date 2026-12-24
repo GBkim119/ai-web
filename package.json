@@ -12,6 +12,8 @@
     "vite": "^8.4.5"
   },
   "dependencies": {
+    "@wllama/wllama": "^4.1.0",
+    "@wllama/wllama-compat": "^4.1.0",
     "fflate": "^0.8.3"
   }
 }

@@ -29,7 +29,7 @@ export const reader = (book, chapter, verse) => ({
         items = chapters?.[chapter - 1] ?? [];
         marks = marksOf(version, book, chapter);
         ready = !!chapters;
-        body = chapters ? items.map(line) : importBox();
+        body = chapters ? items.map(line) : importBox(`${book.title} 메시지 파일을 골라 주세요`);
       } catch (error) {
         if (left) return;
         console.error('성경 본문:', error);

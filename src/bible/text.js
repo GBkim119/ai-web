@@ -35,9 +35,9 @@ function mineItems(chapter) {
   });
 }
 
-// 본문이 아직 없으면(메시지 파일을 고르지 않음) null
+// 본문이 아직 없으면(메시지 파일을 고르지 않은 책) null
 export async function loadBook(version, book) {
   if (version === 'krv') return (await krv(book.id)).map(krvItems);
   const mine = await loadMine();
-  return mine && mine.books[book.id].map(mineItems);
+  return mine?.books[book.id]?.map(mineItems) ?? null;
 }

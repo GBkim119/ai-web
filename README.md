@@ -33,7 +33,7 @@ export default {
 
 - 코드는 `src/bible/`, 주소는 `#bible`, `#bible-<책>-<장>`(예: `#bible-jhn-3`)입니다.
 - 개역한글 본문은 `public/bible/krv/<책>.json`입니다. `[장][절]` 배열이고, 빈 글자는 앞 절에 합쳐진 절입니다. 출처는 성경전서 개역한글판(대한성서공회), 디지털 본문은 [crizin/bible-db](https://github.com/crizin/bible-db)입니다. 본문은 고치지 마세요.
-- 메시지 성경은 저작권이 있어 이 저장소에 넣지 않습니다. 사용자가 고른 파일을 그 기기의 IndexedDB에만 저장합니다. 파일 모양은 `{ format: 'ai-web-bible', version: 1, books: { gen: [[["h", "소제목"], ["1-2", "본문"]]] } }`입니다.
+- 메시지 성경은 저작권이 있어 이 저장소에 넣지 않습니다. 사용자가 고른 파일(책 이름으로 된 docx 여러 개, 또는 json)을 그 기기의 IndexedDB에만 저장합니다. docx는 `src/bible/docx.js`가 읽습니다. json 모양은 `{ format: 'ai-web-bible', version: 1, books: { gen: [[["h", "소제목"], ["1-2", "본문"]]] } }`입니다.
 
 ## 온라인에 올리기
 
